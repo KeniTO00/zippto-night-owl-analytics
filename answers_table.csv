@@ -1,0 +1,13 @@
+question,answer,query
+1,"316,981",SELECT COUNT(*) FROM cleaned_orders; -- one row per cleaned delivered order
+2,"{'Bengaluru': 32119419.37, 'Mumbai': 29158100.17, 'Gurugram': 17013932.3, 'Hyderabad': 16813464.75}","SELECT city, SUM(gmv-refund_gmv) net_gmv FROM cleaned_orders WHERE since_launch GROUP BY city ORDER BY net_gmv DESC;"
+3,16.8904%,SELECT 100.0*SUM(CASE WHEN hour_ist BETWEEN 0 AND 3 THEN 1 ELSE 0 END)/COUNT(*) FROM cleaned_orders WHERE since_launch;
+4,"{'Day': 575.3, 'Night': 475.08}","SELECT hour_band, AVG(gmv) AOV FROM cleaned_orders WHERE since_launch GROUP BY hour_band;"
+5,"{'Day': 66.584, 'Night': 80.3122}","SELECT hour_band, 100.0*AVG(CAST(on_time AS INT)) FROM cleaned_orders WHERE since_launch GROUP BY hour_band;"
+6,"Day: +₹94.86/order; Night: -₹24.38/order (fully loaded, zero-order store-nights included).","SELECT hour_band, (SUM(net_revenue-rider_cost-packaging_cost)-allocated_night_store_cost)/COUNT(*) CM_per_order FROM cleaned_orders WHERE since_launch GROUP BY hour_band;"
+7,"Hyderabad: -₹54.69 per night order; city-level fixed cost includes all 4 night-enabled stores x 56 qualifying nights x ₹2,300.","SELECT city, (SUM(night_order_variable_CM)-city_store_night_cost)/COUNT(night_orders) FROM cleaned_orders WHERE since_launch AND hour_band='Night' GROUP BY city ORDER BY CM_per_order;"
+8,"85.7159% (base=8,968 night customers)","WITH c AS (SELECT customer_id, COUNT(*) n FROM cleaned_orders WHERE since_launch AND hour_band='Night' GROUP BY customer_id) SELECT 100.0*AVG(CASE WHEN n>=2 THEN 1.0 ELSE 0.0 END) FROM c;"
+9,"{'Day': 1.8272, 'Night': 2.734}","SELECT hour_band, 100.0*SUM(refund_gmv)/SUM(gmv) refund_rate_pct FROM cleaned_orders WHERE since_launch GROUP BY hour_band;"
+10,"1,133","Python: raw.drop_duplicates(subset=raw_columns + [""city_raw""], keep=""first""); removed = before - len(raw)"
+11,"102,224","Python: int(raw[""created_at""].astype(str).str.endswith(""Z"").sum()) -- computed on raw rows before normalization"
+12,Free delivery: 0.746706 night orders/user; Control: 0.650129; lift: 14.856%.,"SELECT experiment_group, SUM(night_orders)*1.0/COUNT(DISTINCT assigned_customer) FROM assigned_users LEFT JOIN cleaned_orders USING(customer_id) WHERE since_launch GROUP BY experiment_group;"

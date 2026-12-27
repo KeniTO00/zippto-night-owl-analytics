@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.streamlit/
+data/processed/cleaned_orders.parquet
+data/processed/cleaned_orders_fallback.csv

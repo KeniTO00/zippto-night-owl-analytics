@@ -1,0 +1,7 @@
+step,rows_before,rows_after,rows_removed,note
+raw_load,340249,340249,0,Original orders.csv rows
+exact_duplicate_rows,340249,339116,1133,Drop exact duplicate source rows; normalized fields excluded from exact comparison
+refund_rows_separated,339116,329030,10086,10086 negative refund events preserved in separate ledger and parent-linked
+logical_duplicate_order_rows,329030,326542,2488,One row per order_id after material-field and normalized-time agreement check
+test_internal_orders,326542,325642,900,Exclude is_test=True
+non_delivered_statuses,325642,316981,8661,Q1-Q9 scope is delivered orders only; cancelled rows excluded

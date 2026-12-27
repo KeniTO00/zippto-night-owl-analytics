@@ -1,0 +1,8 @@
+{
+  "raw_rows": 340249,
+  "raw_utc_rows": 102224,
+  "delivered_clean_rows": 316981,
+  "refund_rows": 10086,
+  "refund_parent_links": 10086,
+  "export_format": "csv_fallback (install pyarrow for parquet)"
+}
