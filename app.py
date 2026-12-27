@@ -14,7 +14,7 @@ def load_data():
     if pq.exists(): return pd.read_parquet(pq)
     if csv.exists(): return pd.read_csv(csv,parse_dates=['created_at_ist'])
     # On fresh Streamlit Cloud deploy, build cleaned data from the included raw archive.
-    subprocess.run([sys.executable,str(ROOT/'src'/'clean.py')],cwd=ROOT,check=True)
+    subprocess.run([sys.executable,str(ROOT/'clean.py')],cwd=ROOT,check=True)
     if pq.exists(): return pd.read_parquet(pq)
     return pd.read_csv(csv,parse_dates=['created_at_ist'])
 
