@@ -1,1 +1,21 @@
-
+city,forecast_week,forecast_night_orders,prediction_interval_95_low,prediction_interval_95_high,method
+All,9,3435.642857142857,3161.724940852185,3709.560773433529,OLS linear trend on 8 observed launch weeks
+All,10,3384.035714285714,3090.5280785205873,3677.543350050841,OLS linear trend on 8 observed launch weeks
+All,11,3332.428571428571,3017.015221810443,3647.841921046699,OLS linear trend on 8 observed launch weeks
+All,12,3280.8214285714284,2941.6347963765515,3620.0080607663053,OLS linear trend on 8 observed launch weeks
+Bengaluru,9,1147.5357142857142,1031.4818188445604,1263.589609726868,OLS linear trend on 8 observed launch weeks
+Bengaluru,10,1122.8214285714287,998.4677355617308,1247.1751215811264,OLS linear trend on 8 observed launch weeks
+Bengaluru,11,1098.107142857143,964.4724087987745,1231.7418769155113,OLS linear trend on 8 observed launch weeks
+Bengaluru,12,1073.3928571428573,929.6858281144612,1217.0998861712535,OLS linear trend on 8 observed launch weeks
+Gurugram,9,633.0714285714286,563.1682643496503,702.9745927932069,OLS linear trend on 8 observed launch weeks
+Gurugram,10,628.2261904761905,553.3237790491719,703.1286019032091,OLS linear trend on 8 observed launch weeks
+Gurugram,11,623.3809523809524,542.8882578005066,703.8736469613982,OLS linear trend on 8 observed launch weeks
+Gurugram,12,618.5357142857143,531.9761377044222,705.0952908670065,OLS linear trend on 8 observed launch weeks
+Hyderabad,9,579.6428571428572,516.7840463401565,642.501667945558,OLS linear trend on 8 observed launch weeks
+Hyderabad,10,567.8690476190477,500.5147788820947,635.2233163560007,OLS linear trend on 8 observed launch weeks
+Hyderabad,11,556.0952380952381,483.7140359571025,628.4764402333736,OLS linear trend on 8 observed launch weeks
+Hyderabad,12,544.3214285714287,466.48472249296213,622.1581346498951,OLS linear trend on 8 observed launch weeks
+Mumbai,9,1075.392857142857,937.9859823446523,1212.799731941062,OLS linear trend on 8 observed launch weeks
+Mumbai,10,1065.1190476190477,917.885279539784,1212.3528156983114,OLS linear trend on 8 observed launch weeks
+Mumbai,11,1054.845238095238,896.6227923802608,1213.0676838102154,OLS linear trend on 8 observed launch weeks
+Mumbai,12,1044.5714285714287,874.4234669690594,1214.7193901737978,OLS linear trend on 8 observed launch weeks
