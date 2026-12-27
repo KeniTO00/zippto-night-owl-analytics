@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents
+ROOT = Path(__file__).resolve().parent
 ZIP_PATH = ROOT / "1797833337810-zippto_night_owl_v1.1.zip"
 OUT = ROOT / "data" / "processed"
 OUT.mkdir(parents=True, exist_ok=True)
