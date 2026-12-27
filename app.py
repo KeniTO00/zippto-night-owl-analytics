@@ -63,7 +63,7 @@ fixed_cost=0.0
 if len(night_x):
     eligible=stores[stores.night_enabled.astype(bool)&stores.city.isin(cities)]
     # Build a calendar spine for every selected launch week, not just dates with orders.
-    launch_start=pd.Timestamp('2026-09-28')
+    launch_start=pd.Timestamp('2026-09-28', tz='Asia/Kolkata')
     all_dates=pd.date_range(df.created_at_ist.min().normalize(),df.created_at_ist.max().normalize(),freq='D')
     if period=='Since launch': all_dates=all_dates[all_dates>=launch_start]
     selected_dates=[]
